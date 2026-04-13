@@ -1,0 +1,80 @@
+import React from "react";
+import { AbsoluteFill, Img, staticFile } from "remotion";
+
+// ─── Three AI tools ─────────────────────────────────────────────────────────
+
+const TOOLS = [
+  { name: "Claude",  brand: "#D97757", logo: "logo/claude.png"        },
+  { name: "Gemini",  brand: "#8E7BEF", logo: "logo/google-gemini.png" },
+  { name: "ChatGPT", brand: "#10A37F", logo: "logo/chat-gpt.png"      },
+];
+
+// ─── Static thumbnail (1 s buffer for studio preview) ──────────────────────
+
+export const COMPARISON_THUMBNAIL_MINIMAL_TOTAL_FRAMES = 60;
+
+export const ComparisonThumbnailMinimal: React.FC = () => {
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000000" }}>
+      {/* ── Background photograph (host shot, full bleed) ── */}
+      <Img
+        src={staticFile("tmp/thumbanils-background_1.1.1.jpg")}
+        style={{
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
+      />
+
+      {/* ── Right-side dark gradient overlay ── */}
+      {/* Same overlay as the other variants — keeps the host's face untouched */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(90deg, transparent 42%, rgba(0,0,0,0.55) 58%, rgba(0,0,0,0.92) 82%)",
+        }}
+      />
+
+      {/* ── Three oversized logo discs, stacked vertically on the right ── */}
+      <div
+        style={{
+          position: "absolute",
+          right: 200,
+          top: 0,
+          bottom: 0,
+          width: 480,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 50,
+        }}
+      >
+        {TOOLS.map((tool) => (
+          <div
+            key={tool.name}
+            style={{
+              width: 260,
+              height: 260,
+              borderRadius: "50%",
+              backgroundColor: "#FFFFFF",
+              border: `7px solid ${tool.brand}`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              boxShadow: `0 28px 70px ${tool.brand}aa, 0 0 0 1px rgba(255,255,255,0.12)`,
+            }}
+          >
+            <Img
+              src={staticFile(tool.logo)}
+              style={{ width: 150, height: 150, objectFit: "contain" }}
+            />
+          </div>
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
